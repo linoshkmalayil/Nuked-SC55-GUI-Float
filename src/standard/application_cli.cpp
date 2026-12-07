@@ -281,15 +281,6 @@ CliParseError ParseCommandLine(int argc, char* argv[], CliParameters& result)
                 return CliParseError::RomDirectoryNotFound;
             }
         }
-        else if (reader.Any("--nvram"))
-        {
-            if (!reader.Next())
-            {
-                return CliParseError::UnexpectedEnd;
-            }
-
-            result.nvram_filename = reader.Arg();
-        }
         else if (reader.Any("--romset"))
         {
             if (!reader.Next())

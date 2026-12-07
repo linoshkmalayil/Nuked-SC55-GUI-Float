@@ -61,17 +61,15 @@ bool Instance::Initialize(const InstanceParameters& params)
         m_sdl_lcd = std::make_unique<LCD_SDL_Backend>();
     }
 
-    std::filesystem::path this_nvram = params.nvram_filename;
-    if (!this_nvram.empty())
-    {
-        // append instance number so that multiple instances don't clobber each other's nvram
-        this_nvram += std::to_string(params.instance_id);
-    }
-
     std::filesystem::path this_sram;
+    std::filesystem::path this_nvram;
     if (params.romset_info->HasSRAMSaving(params.romset))
     {
         this_sram = params.romset_info->GetSRAMPath(params.romset, params.instance_id);
+    }
+    if (params.romset_info->HasNVRAMSaving(params.romset))
+    {
+        this_nvram = params.romset_info->GetNVRAMPath(params.romset, params.instance_id);
     }
 
     if (!m_emu.Init({.lcd_backend = m_sdl_lcd.get(), .sram_filename = this_sram, .nvram_filename = this_nvram, .serial_type = params.serial_type}))

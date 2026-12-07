@@ -90,7 +90,6 @@ Emulator options:
   -r, --reset     none|gs|gm                        Reset system in GS or GM mode.
   -n, --instances <count>                           Set number of emulator instances.
   --no-lcd                                          Run without LCDs.
-  --nvram <filename>                                Saves and loads NVRAM to/from disk. JV-880 only.
 
 ROM management options:
   -d, --rom-directory <dir>                         Sets the directory to load roms from.

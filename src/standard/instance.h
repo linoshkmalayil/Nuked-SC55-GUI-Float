@@ -38,8 +38,6 @@ struct InstanceParameters
     bool            enable_lcd;
     bool            enable_oversampling;
 
-    std::filesystem::path nvram_filename;
-
     const RomsetInfo* romset_info;
     Romset            romset;
 

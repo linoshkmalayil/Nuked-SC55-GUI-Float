@@ -3,7 +3,6 @@
 function(add_render_test romset filename sha256)
     if("${romset}" MATCHES "^jv880-")
         set(ART_RESET_FLAG "")
-        set(ART_NVRAM_FLAG "--nvram" "${NUKED_TEST_JV880_NVRAM}")
     else()
         set(ART_RESET_FLAG "--reset" "gm")
         set(ART_NVRAM_FLAG "")
