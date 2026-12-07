@@ -344,6 +344,23 @@ bool RomsetInfo::HasSRAMSaving(Romset romset) const
         return false;
 }
 
+std::filesystem::path RomsetInfo::GetNVRAMPath(Romset romset, size_t instance_id) const
+{
+    std::filesystem::path nvram_filename = rom_directory / std::string(ParsableRomsetName(romset));
+    nvram_filename += std::string("_nvram.bin");
+    nvram_filename += std::to_string(instance_id);
+    
+    return nvram_filename;
+}
+
+bool RomsetInfo::HasNVRAMSaving(Romset romset) const
+{
+    if (romset == Romset::JV880)
+        return true;
+    else
+        return false;
+}
+
 bool LoadRomset(RomsetInfo& info, RomLoadStatusSet* loaded)
 {
     bool all_loaded = true;

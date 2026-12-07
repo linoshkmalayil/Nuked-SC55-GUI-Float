@@ -69,7 +69,6 @@ struct CliParameters
     std::optional<EMU_SystemReset> reset;
     size_t                         instances = 1;
     bool                           no_lcd    = false;
-    std::filesystem::path          nvram_filename;
 
     // Rom management options
     std::optional<std::filesystem::path> rom_directory;

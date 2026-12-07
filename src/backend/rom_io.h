@@ -67,8 +67,14 @@ struct RomsetInfo
     // Returns of the emulated machine supports SRAM saving
     bool HasSRAMSaving(Romset romset) const;
 
-    // Returns SRAM Path
+    // Returns NVRAM Path
     std::filesystem::path GetSRAMPath(Romset romset, size_t instance_id) const;
+
+    // Returns of the emulated machine supports NVRAM saving (Currently JV880 only)
+    bool HasNVRAMSaving(Romset romset) const;
+
+    // Returns SRAM Path
+    std::filesystem::path GetNVRAMPath(Romset romset, size_t instance_id) const;
 
     // Release all rom_data for all roms in this romset.
     void PurgeRomData();
