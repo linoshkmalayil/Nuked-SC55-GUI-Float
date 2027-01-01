@@ -261,6 +261,29 @@ if(SDL2_FOUND)
     endif()
 
     install(TARGETS nuked-sc55)
+
+    add_executable(remote-control)
+    target_sources(remote-control
+        PRIVATE
+        src/remote_control/remote_control.cpp
+        src/remote_control/main.cpp
+
+        PRIVATE FILE_SET headers TYPE HEADERS FILES
+        src/remote_control/remote_control.h
+        src/remote_control/pipe.h
+    )
+
+    if(TARGET SDL2::SDL2main)
+        target_link_libraries(remote-control PRIVATE SDL2::SDL2main)
+    endif()
+
+    target_link_libraries(remote-control PRIVATE PRIVATE SDL2::SDL2 nuked-sc55-backend nuked-sc55-common)
+    target_compile_features(remote-control PRIVATE cxx_std_23)
+    target_enable_warnings(remote-control)
+    target_enable_conversion_warnings(remote-control)
+
+    install(TARGETS remote-control)
+
 endif()
 
 #==============================================================================
