@@ -273,6 +273,13 @@ if(SDL2_FOUND)
         src/remote_control/pipe.h
     )
 
+    if(UNIX)
+        target_sources(remote-control 
+            PRIVATE
+            src/remote_control/pipe_posix.cpp
+        )
+    endif()
+
     if(TARGET SDL2::SDL2main)
         target_link_libraries(remote-control PRIVATE SDL2::SDL2main)
     endif()
